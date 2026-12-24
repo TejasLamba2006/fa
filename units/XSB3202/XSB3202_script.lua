@@ -6,6 +6,7 @@
 -----------------------------------------------------------------
 local SSubUnit = import("/lua/seraphimunits.lua").SSubUnit
 local SSeaUnit = import("/lua/seraphimunits.lua").SSeaUnit
+local AdjustSpeedMultiplier = import("/lua/sim/units/SpeedMultiplier.lua").AdjustSpeedMultiplier
 
 ---@class XSB3202 : SSubUnit
 XSB3202 = ClassUnit(SSubUnit) {
@@ -42,7 +43,7 @@ XSB3202 = ClassUnit(SSubUnit) {
         if new == 'Top' then
             self:SetSpeedMult(1)
         elseif new == 'Down' then
-            self:SetSpeedMult(mult)
+            self:SetSpeedMult(AdjustSpeedMultiplier(mult))
         end
     end,
 

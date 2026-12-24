@@ -6,6 +6,7 @@
 -----------------------------------------------------------------
 local CWalkingLandUnit = import("/lua/cybranunits.lua").CWalkingLandUnit
 local CSeaUnit = import("/lua/cybranunits.lua").CSeaUnit
+local AdjustSpeedMultiplier = import("/lua/sim/units/SpeedMultiplier.lua").AdjustSpeedMultiplier
 local CybranWeapons = import("/lua/cybranweapons.lua")
 local CAAAutocannon = CybranWeapons.CAAAutocannon
 local CDFProtonCannonWeapon = CybranWeapons.CDFProtonCannonWeapon
@@ -68,7 +69,7 @@ URS0201 = ClassUnit(CSeaUnit) {
         local bp = self.Blueprint or self:GetBlueprint()
         if new == 'Land' then
             self:DisableUnitIntel('Layer', 'Sonar')
-            self:SetSpeedMult(bp.Physics.LandSpeedMultiplier or 1)
+            self:SetSpeedMult(AdjustSpeedMultiplier(bp.Physics.LandSpeedMultiplier or 1))
         elseif new == 'Water' then
             self:EnableUnitIntel('Layer', 'Sonar')
             self:SetSpeedMult(1)

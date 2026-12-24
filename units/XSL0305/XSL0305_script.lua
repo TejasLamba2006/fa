@@ -8,6 +8,7 @@
 
 local SeraphimWeapons = import("/lua/seraphimweapons.lua")
 local SLandUnit = import("/lua/seraphimunits.lua").SLandUnit
+local AdjustSpeedMultiplier = import("/lua/sim/units/SpeedMultiplier.lua").AdjustSpeedMultiplier
 local SLandUnitOnCreate = SLandUnit.OnCreate
 local SLandUnitOnScriptBitSet = SLandUnit.OnScriptBitSet
 local SLandUnitOnScriptBitClear = SLandUnit.OnScriptBitClear
@@ -99,11 +100,12 @@ XSL0305 = ClassUnit(SLandUnit) {
         local blueprintPhysics = self.Blueprint.Physics
 
         local speedMult = blueprintPhysics.LandSpeedMultiplier or 1 -- left for compatability
+        local newSpeedMult = AdjustSpeedMultiplier(speedMult)
         self.TrashSniperFx:Destroy()
 
         if mode then
             speedMult = speedMult * (blueprintPhysics.SniperModeSpeedMultiplier or 0.75)
-            self:SetSpeedMult(speedMult)
+            self:SetSpeedMult(AdjustSpeedMultiplier(speedMult))
             self.TrashSniperFx:Add(
                 CreateAttachedEmitter(
                     self, "XSL0305", self.Army,
@@ -111,7 +113,7 @@ XSL0305 = ClassUnit(SLandUnit) {
                 )
             )
         else
-            self:SetSpeedMult(speedMult)
+            self:SetSpeedMult(newSpeedMult)
         end
     end,
 

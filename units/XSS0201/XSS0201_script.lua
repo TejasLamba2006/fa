@@ -5,6 +5,7 @@
 ------------------------------------------------------------------
 local SSubUnit = import("/lua/seraphimunits.lua").SSubUnit
 local SeraphimWeapons = import("/lua/seraphimweapons.lua")
+local AdjustSpeedMultiplier = import("/lua/sim/units/SpeedMultiplier.lua").AdjustSpeedMultiplier
 local SDFUltraChromaticBeamGenerator = SeraphimWeapons.SDFUltraChromaticBeamGenerator02
 local SANAnaitTorpedo = SeraphimWeapons.SANAnaitTorpedo
 local SDFAjelluAntiTorpedoDefense = SeraphimWeapons.SDFAjelluAntiTorpedoDefense
@@ -59,13 +60,13 @@ XSS0201 = ClassUnit(SSubUnit) {
         elseif new == 'Down' then
             self:SetWeaponEnabledByLabel('FrontTurret', false)
             self:SetWeaponEnabledByLabel('BackTurret', false)
-            self:SetSpeedMult(self.Blueprint.Physics.SubSpeedMultiplier or 1)
+            self:SetSpeedMult(AdjustSpeedMultiplier(self.Blueprint.Physics.SubSpeedMultiplier or 1))
         end
     end,
 
     OnStopBeingBuilt = function(self, builer, layer)
         SSubUnit.OnStopBeingBuilt(self, builer, layer)
-        self:SetSpeedMult(self.Blueprint.Physics.SubSpeedMultiplier or 1)
+        self:SetSpeedMult(AdjustSpeedMultiplier(self.Blueprint.Physics.SubSpeedMultiplier or 1))
         if self.originalBuilder then
             IssueToUnitDive(self)
         end

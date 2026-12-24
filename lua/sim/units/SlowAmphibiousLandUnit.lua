@@ -22,6 +22,7 @@
 
 local AmphibiousLandUnit = import("/lua/sim/units/amphibiouslandunit.lua").AmphibiousLandUnit
 local AmphibiousLandUnitOnLayerChange = AmphibiousLandUnit
+local AdjustSpeedMultiplier = import("/lua/sim/units/SpeedMultiplier.lua").AdjustSpeedMultiplier
 
 ---@class SlowAmphibiousLandUnit : AmphibiousLandUnit
 SlowAmphibiousLandUnit = ClassUnit(AmphibiousLandUnit) {
@@ -36,7 +37,7 @@ SlowAmphibiousLandUnit = ClassUnit(AmphibiousLandUnit) {
 
         local mult = (self.Blueprint or self:GetBlueprint()).Physics.WaterSpeedMultiplier
         if new == 'Seabed' then
-            self:SetSpeedMult(mult)
+            self:SetSpeedMult(AdjustSpeedMultiplier(mult))
         else
             self:SetSpeedMult(1)
         end

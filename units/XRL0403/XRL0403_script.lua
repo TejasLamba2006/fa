@@ -4,6 +4,7 @@
 -- Copyright © 2005 Gas Powered Games, Inc.  All rights reserved.
 --------------------------------------------------------------------------------
 local CWalkingLandUnit = import("/lua/cybranunits.lua").CWalkingLandUnit
+local AdjustSpeedMultiplier = import("/lua/sim/units/SpeedMultiplier.lua").AdjustSpeedMultiplier
 local explosion = import("/lua/defaultexplosions.lua")
 local CreateDeathExplosion = explosion.CreateDefaultHitExplosionAtBone
 local EffectTemplate = import("/lua/effecttemplates.lua")
@@ -165,7 +166,7 @@ XRL0403 = ClassUnit(CWalkingLandUnit, CConstructionTemplate) {
             self:SetSpeedMult(1)
         elseif new == 'Seabed' then
             self:EnableUnitIntel('Layer', 'Sonar')
-            self:SetSpeedMult(self.Blueprint.Physics.WaterSpeedMultiplier or 1)
+            self:SetSpeedMult(AdjustSpeedMultiplier(self.Blueprint.Physics.WaterSpeedMultiplier or 1))
         end
     end,
 

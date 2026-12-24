@@ -22,6 +22,7 @@
 
 local HoverLandUnit = import("/lua/sim/units/hoverlandunit.lua").HoverLandUnit
 local HoverLandUnitOnLayerChange = HoverLandUnit.OnLayerChange
+local AdjustSpeedMultiplier = import("/lua/sim/units/SpeedMultiplier.lua").AdjustSpeedMultiplier
 
 ---@class SlowHoverLandUnit : HoverLandUnit
 SlowHoverLandUnit = ClassUnit(HoverLandUnit) {
@@ -34,13 +35,9 @@ SlowHoverLandUnit = ClassUnit(HoverLandUnit) {
         -- call base class to make sure self.layer is set
         HoverLandUnitOnLayerChange(self, new, old)
 
-        -- Slow these units down when they transition from land to water
-        -- The mult is applied twice thanks to an engine bug, so careful when adjusting it
-        -- Newspeed = oldspeed * mult * mult
-
         local mult = (self.Blueprint or self:GetBlueprint()).Physics.WaterSpeedMultiplier
         if new == 'Water' then
-            self:SetSpeedMult(mult)
+            self:SetSpeedMult(AdjustSpeedMultiplier(mult))
         else
             self:SetSpeedMult(1)
         end
